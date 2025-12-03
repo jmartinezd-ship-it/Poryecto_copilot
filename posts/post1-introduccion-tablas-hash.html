@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Introducción a las Tablas Hash</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a href="../">← Volver al índice</a>
+    <article class="post">
+      <h1>Introducción a las Tablas Hash</h1>
+
+      <h2>¿Qué es una Tabla Hash?</h2>
+      <p>Una <strong>Tabla Hash</strong> (o mapa hash) es una estructura de datos que permite almacenar pares <em>clave–valor</em> y acceder a ellos de forma muy rápida mediante el uso de una <strong>función hash</strong> que transforma la clave en un número (hash) y lo mapea a un <strong>índice</strong> dentro de un arreglo interno.</p>
+
+      <h3>Conceptos clave</h3>
+      <ul>
+        <li><strong>Clave (key):</strong> identificador único (por ejemplo una cadena) usado para recuperar el valor.</li>
+        <li><strong>Valor (value):</strong> dato asociado a la clave.</li>
+        <li><strong>Función hash:</strong> algoritmo que convierte la clave en un entero (hash). Normalmente se reduce al tamaño del arreglo con una operación módulo.</li>
+        <li><strong>Índice:</strong> posición dentro del arreglo interno donde se intenta almacenar el par clave–valor.</li>
+        <li><strong>Colisiones:</strong> cuando dos claves distintas producen el mismo índice.</li>
+      </ul>
+
+      <h3>¿Por qué son tan eficientes?</h3>
+      <p>Cuando la función hash distribuye bien las claves y el manejo de colisiones está correctamente implementado, las operaciones básicas:</p>
+      <ul>
+        <li>Insertar (put)</li>
+        <li>Buscar (get)</li>
+        <li>Eliminar (delete)</li>
+      </ul>
+      <p>se realizan en tiempo promedio <strong>O(1)</strong>, porque la función hash calcula directamente la posición donde buscar/insertar en la mayoría de los casos.</p>
+
+      <h3>Diagrama simple</h3>
+      <p>El siguiente SVG muestra el flujo: clave → función hash → índice → arreglo → inserción de par clave–valor.</p>
+
+      <svg class="diagram" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" role="img">
+        <style>text{font-family:Arial;font-size:12px;fill:#111}</style>
+        <text x="20" y="24" style="font-weight:600">Flujo de inserción (ejemplo educativo)</text>
+
+        <!-- función hash -->
+        <rect x="20" y="40" width="220" height="44" rx="6" fill="#f0f7ff" stroke="#cfe0ff"/>
+        <text x="34" y="68">Función hash('miClave') → 12345</text>
+
+        <!-- flecha hacia arreglo -->
+        <line x1="240" y1="62" x2="320" y2="62" stroke="#cfe0ff" stroke-width="3" marker-end="url(#arrow)"/>
+
+        <defs>
+          <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto">
+            <path d="M0,0 L8,4 L0,8 z" fill="#cfe0ff" />
+          </marker>
+        </defs>
+
+        <!-- arreglo -->
+        <g transform="translate(340,30)">
+          <rect x="0" y="0" width="380" height="60" rx="6" fill="#fff" stroke="#eee"/>
+          <text x="8" y="18">Arreglo interno (capacidad = 8) — índices 0..7</text>
+          <g transform="translate(0,28)">
+            <rect x="0" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="12" y="18">0</text>
+            <rect x="54" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="66" y="18">1</text>
+            <rect x="108" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="120" y="18">2</text>
+            <rect x="162" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="174" y="18">3</text>
+            <rect x="216" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="228" y="18">4</text>
+            <rect x="270" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="282" y="18">5</text>
+            <rect x="324" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="336" y="18">6</text>
+            <rect x="378" y="0" width="44" height="28" fill="#fff" stroke="#ddd"/><text x="390" y="18">7</text>
+          </g>
+        </g>
+
+        <!-- inserción -->
+        <line x1="420" y1="120" x2="460" y2="90" stroke="#9bd0a3" stroke-width="2"/>
+        <circle cx="440" cy="90" r="6" fill="#9bd0a3"/>
+        <text x="450" y="96" style="fill:#444;font-size:12px">Insertar ('miClave','miValor') en índice 3</text>
+      </svg>
+
+      <p>En resumen: las tablas hash transforman claves en índices con una función hash y almacenan los pares en un arreglo; el manejo de colisiones (siguientes entradas) es la parte clave para mantener rendimiento.</p>
+    </article>
+  </div>
+</body>
+</html>

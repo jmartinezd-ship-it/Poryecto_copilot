@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Manejo de Colisiones en Tablas Hash</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a href="../">← Volver al índice</a>
+    <article class="post">
+      <h1>Manejo de Colisiones en Tablas Hash</h1>
+
+      <p>Cuando dos claves distintas generan el mismo índice, se produce una <strong>colisión</strong>. Existen dos estrategias principales para resolver colisiones: <strong>Encadenamiento (Chaining)</strong> y <strong>Direccionamiento Abierto (Open Addressing)</strong>.</p>
+
+      <h2>1) Encadenamiento (Chaining)</h2>
+      <p>En esta técnica, cada posición del arreglo contiene una lista (por ejemplo una lista enlazada o un arreglo dinámico) con todos los pares clave–valor cuyo índice sea ese.</p>
+      <ul>
+        <li><strong>Fácil de implementar.</strong></li>
+        <li><strong>Crece dinámicamente:</strong> cada bucket puede almacenar múltiples elementos.</li>
+        <li><strong>Rendimiento:</strong> depende del tamaño medio de los buckets (load factor = n / capacity).</li>
+      </ul>
+
+      <h3>Ejemplo (chaining)</h3>
+      <p>En el siguiente diagrama el índice 3 contiene una lista con tres pares.</p>
+
+      <svg class="diagram" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg">
+        <style>text{font-family:Arial;font-size:12px;fill:#111}</style>
+        <text x="20" y="24" style="font-weight:600">Encadenamiento — bucket con lista enlazada</text>
+        <g transform="translate(20,40)">
+          <rect x="0" y="0" width="680" height="44" rx="6" fill="#fff" stroke="#eee"/>
+          <text x="8" y="24">Tabla hash (capacidad 8) — idx 3 tiene una lista con 3 nodos</text>
+
+          <g transform="translate(10,60)">
+            <rect x="0" y="0" width="80" height="28" fill="#fff" stroke="#ddd"/><text x="28" y="18">Idx0</text>
+            <rect x="100" y="0" width="80" height="28" fill="#fff" stroke="#ddd"/><text x="128" y="18">Idx1</text>
+            <rect x="200" y="0" width="80" height="28" fill="#fff" stroke="#ddd"/><text x="228" y="18">Idx2</text>
+            <rect x="300" y="0" width="80" height="28" fill="#fff9f0" stroke="#f3d3a0"/><text x="328" y="18">Idx3</text>
+
+            <!-- lista enlazada -->
+            <g transform="translate(420,0)">
+              <rect x="0" y="0" width="84" height="28" fill="#fff" stroke="#cfe0ff"/><text x="8" y="18">(k1,v1)</text>
+              <rect x="104" y="0" width="84" height="28" fill="#fff" stroke="#cfe0ff"/><text x="112" y="18">(k2,v2)</text>
+              <rect x="208" y="0" width="84" height="28" fill="#fff" stroke="#cfe0ff"/><text x="216" y="18">(k3,v3)</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <h2>2) Direccionamiento Abierto (Open Addressing)</h2>
+      <p>En lugar de listas, cuando una posición está ocupada se busca otra celda libre en el arreglo según una secuencia determinista (probe sequence). Los métodos más comunes son:</p>
+      <ul>
+        <li><strong>Linear Probing:</strong> probar secuencialmente las siguientes celdas (i+1, i+2, ...).</li>
+        <li><strong>Quadratic Probing:</strong> usar incrementos cuadráticos (i+1^2, i+2^2, ...), reduce el clustering.</li>
+        <li><strong>Double Hashing:</strong> usar una segunda función hash para calcular el salto entre intentos.</li>
+      </ul>
+      <p>Open addressing suele usar menos memoria (sin punteros) y puede ser más rápido por mejor localidad de referencia, pero se degrada si la carga es alta.</p>
+
+      <h3>Ejemplo (linear probing)</h3>
+      <p>Inserción con colisión y desplazamiento por linear probing.</p>
+
+      <svg class="diagram" viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg">
+        <style>text{font-family:Arial;font-size:12px;fill:#111}</style>
+        <text x="20" y="24" style="font-weight:600">Direccionamiento abierto — Linear Probing</text>
+        <g transform="translate(20,40)">
+          <rect x="0" y="0" width="720" height="44" rx="6" fill="#fff" stroke="#eee"/>
+          <text x="8" y="24">Arreglo (capacidad 8) — h(k) = 2 pero 2 está ocupado</text>
+
+          <g transform="translate(10,64)">
+            <rect x="0" y="0" width="72" height="36" fill="#dff6dd" stroke="#c7eac7"/><text x="8" y="22">A</text>
+            <rect x="80" y="0" width="72" height="36" fill="#fff" stroke="#ddd"/><text x="88" y="22"> </text>
+            <rect x="160" y="0" width="72" height="36" fill="#ffdede" stroke="#f3c7c7"/><text x="168" y="22">X</text>
+            <rect x="240" y="0" width="72" height="36" fill="#fff" stroke="#ddd"/><text x="248" y="22"> </text>
+            <rect x="320" y="0" width="72" height="36" fill="#fff" stroke="#ddd"/><text x="328" y="22"> </text>
+            <rect x="400" y="0" width="72" height="36" fill="#fff" stroke="#ddd"/><text x="408" y="22"> </text>
+            <rect x="480" y="0" width="72" height="36" fill="#fff" stroke="#ddd"/><text x="488" y="22"> </text>
+            <rect x="560" y="0" width="72" height="36" fill="#fff" stroke="#ddd"/><text x="568" y="22"> </text>
+          </g>
+
+          <text x="10" y="140" style="font-size:11px;fill:#444">Insertar 'K' con h(K)%8 = 2 → índice 2 ocupado (X) → probar 3, 4, ... → colocar en la primera celda libre.</text>
+        </g>
+      </svg>
+
+      <h3>Comparación rápida</h3>
+      <ul>
+        <li><strong>Chaining:</strong> más simple, escala con listas, tolera alta carga mejor.</li>
+        <li><strong>Open addressing:</strong> mejor localización de memoria y menos overhead, pero requiere mantener load factor bajo y manejar tombstones.</li>
+      </ul>
+
+      <p>En la práctica la elección depende de requerimientos: memoria, rendimiento en caché, facilidad de implementación y comportamiento esperado del conjunto de claves.</p>
+    </article>
+  </div>
+</body>
+</html>
