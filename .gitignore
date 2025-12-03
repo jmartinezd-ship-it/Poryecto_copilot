@@ -1,0 +1,9 @@
+# Ignorar artefactos comunes
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+/*.log
+
+# Visual Studio Code
+.vscode/

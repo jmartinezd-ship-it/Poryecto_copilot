@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Implementación y Operaciones Fundamentales</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <a href="../">← Volver al índice</a>
+    <article class="post">
+      <h1>Implementación y Operaciones Fundamentales</h1>
+      <p>En esta entrada detallamos las operaciones <strong>insertar (put)</strong>, <strong>buscar (get)</strong> y <strong>eliminar (delete)</strong>, y cómo funcionan tanto en <em>chaining</em> como en <em>open addressing</em>.</p>
+
+      <h3>Insertar (put)</h3>
+      <p>Pasos generales:</p>
+      <ol>
+        <li>Calcular hash = hashFunc(key).</li>
+        <li>Mapear index = hash % capacity.</li>
+        <li>En chaining: añadir el par en la lista del índice (o actualizar si la clave ya existe).</li>
+        <li>En open addressing: si la celda está ocupada, buscar siguiente posición libre según la estrategia (linear, quadratic, double hashing).</li>
+      </ol>
+
+      <h3>Buscar (get)</h3>
+      <p>Calcular índice y luego:</p>
+      <ul>
+        <li>Chaining: recorrer la lista buscando la clave.</li>
+        <li>Open addressing: comprobar la secuencia de posiciones hasta encontrar la clave o una celda vacía terminante.</li>
+      </ul>
+
+      <h3>Eliminar (delete)</h3>
+      <p>En chaining: eliminar el nodo de la lista correspondiente. En open addressing: marcar la celda como <code>deleted</code> (tombstone) para no romper cadenas de búsqueda.</p>
+
+      <h3>Ejemplo visual</h3>
+      <p>Secuencia: insertar 3 claves, buscar 1 clave, eliminar 1 clave.</p>
+
+      <!-- Demo interactiva -->
+      <section>
+        <h2>Demo Interactiva</h2>
+        <p>Prueba una <strong>Tabla Hash</strong> interactiva. Elige el modo (<em>chaining</em> o <em>open</em>), ajusta la capacidad y realiza operaciones <em>Insertar</em>, <em>Buscar</em> y <em>Eliminar</em>.</p>
+        <div id="hash-demo-host"></div>
+        <p class="muted">Nota: la demo usa linear probing para el modo <em>open</em>.</p>
+      </section>
+
+      <p>En implementaciones reales conviene manejar el <em>load factor</em> y redimensionar (rehash) la tabla cuando la carga excede un umbral (por ejemplo 0.7) para mantener O(1) promedio.</p>
+    </article>
+  </div>
+
+  <script src="../assets/js/hash-demo.js"></script>
+</body>
+</html>
